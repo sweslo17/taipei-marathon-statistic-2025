@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+
+# 虛擬環境
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 測試
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 發布
+build/
+dist/
+*.whl
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 專案特定 - 大型資料檔
+brave_log_2025_data.jsonl
+brave_log_2025_half_data.jsonl
+
+# 專案特定 - 生成檔案
+chart/
+report/
+*.html
+
+# 專案特定 - 其他大型檔案
+route.png
+2025_GPX.gpx
+prompt.txt
+
+# macOS
+.DS_Store
+
+# 環境變數
+.env
+.env.local
+
+# Claude
+.claude/
+
+# Logs
+*.log
