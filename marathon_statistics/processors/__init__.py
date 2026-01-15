@@ -22,6 +22,11 @@ from .analysis import (
     StabilityCalculatorProcessor,
 )
 from .reports import StatisticsReportProcessor, AIReportProcessor
+from .comparison import (
+    BaseComparisonProcessor,
+    CrossRaceComparisonProcessor,
+    RepeatRunnerTrackerProcessor,
+)
 
 __all__ = [
     # Data
@@ -48,4 +53,8 @@ __all__ = [
     # Reports
     'StatisticsReportProcessor',
     'AIReportProcessor',
+    # Comparison
+    'BaseComparisonProcessor',
+    'CrossRaceComparisonProcessor',
+    'RepeatRunnerTrackerProcessor',
 ]

@@ -136,22 +136,50 @@
 - **處理器**: `marathon_statistics/processors/charts/risk/`
 - **模型**: `marathon_statistics/models/risk_analysis.py`
 - **工具**: `marathon_statistics/utils/simulation_utils.py`
-- **分析器**: `marathon_statistics/risk_analyzer.py`
 
 ## 使用範例
 
+### CLI 方式
+
+```bash
+# 執行風險分析
+python -m marathon_statistics run-analysis configs/analysis_groups/2025_taipei_marathon.yaml -a risk_analysis
+```
+
+### Python API
+
 ```python
-from marathon_statistics.risk_analyzer import RiskAnalyzer
-from marathon_statistics.models import RaceConfig
+from marathon_statistics import AnalysisGroupRunner
 
-# 建立風險分析器
-config = RaceConfig.full_marathon()
-analyzer = RiskAnalyzer(config)
+# 建立執行器
+runner = AnalysisGroupRunner()
 
-# 執行分析
-context = analyzer.run()
+# 執行風險分析
+context = runner.run_single_analysis(
+    config_path="configs/analysis_groups/2025_taipei_marathon.yaml",
+    analysis_id="risk_analysis"
+)
 
 # 取得統計結果
 risk_staircase = context.get_statistic('risk_staircase')
 survival_data = context.get_statistic('survival_funnel')
+```
+
+### YAML 配置範例
+
+```yaml
+analyses:
+  - id: "risk_analysis"
+    name: "風險與波動性分析"
+    type: "single_race"
+    processors:
+      - CheckpointParserProcessor
+      - StabilityCalculatorProcessor
+      - RiskStaircaseProcessor
+      - MonteCarloProcessor
+      - SurvivalFunnelProcessor
+      - ZombiePassingProcessor
+    data_sources:
+      - source_id: "marathon_data"
+    output_subdir: "risk"
 ```

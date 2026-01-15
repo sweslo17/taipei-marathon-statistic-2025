@@ -1,0 +1,88 @@
+# 跨賽事比較分析範例配置
+# 注意：此範例需要多個賽事資料檔案才能執行
+
+analysis_group:
+  id: "cross_race_example"
+  name: "跨賽事比較分析範例"
+  description: "展示如何配置跨賽事比較分析（需準備多個賽事資料）"
+  output_dir: "outputs/cross_race_example"
+
+  analyses:
+    # 單一賽事基礎分析
+    - id: "2026_standard_basic"
+      name: "2026渣打馬基礎分析"
+      type: "single_race"
+      processors:
+        - OverallDistributionProcessor
+        - GenderComparisonProcessor
+        - AgeGroupProcessor
+      data_sources:
+        - source_id: "2026_standard"
+      output_subdir: "2026_standard_basic"
+
+    # 跨賽事比較（骨架）
+    - id: "cross_comparison"
+      name: "渣打馬 vs 台北馬比較"
+      type: "cross_race"
+      processors:
+        - CrossRaceComparisonProcessor
+      data_sources:
+        - source_id: "2026_standard"
+          role: "primary"
+        - source_id: "2025_taipei"
+          role: "comparison"
+      output_subdir: "cross_comparison"
+      comparison_config:
+        metrics:
+          - finish_time_distribution
+          - gender_ratio
+          - age_distribution
+          - pacing_strategy
+
+    # 重複參賽者追蹤（骨架）
+    - id: "repeat_runners"
+      name: "重複參賽者追蹤"
+      type: "cross_race"
+      processors:
+        - RepeatRunnerTrackerProcessor
+      data_sources:
+        - source_id: "2025_taipei"
+          role: "primary"
+        - source_id: "2024_taipei"
+          role: "comparison"
+      output_subdir: "repeat_runners"
+      enabled: false  # 預設停用，因為尚未有 2024 資料
+
+data_sources:
+  - id: "2026_standard"
+    name: "2026渣打馬拉松"
+    file: "data/2026_standard.jsonl"
+    race_config:
+      name: "2026渣打全馬"
+      name_en: "2026 Standard Chartered Marathon"
+      distance_km: 42.195
+      time_min_minutes: 120
+      time_max_minutes: 330
+      bin_size_minutes: 5
+
+  - id: "2025_taipei"
+    name: "2025台北馬拉松"
+    file: "brave_log_2025_data.jsonl"
+    race_config:
+      name: "2025台北全馬"
+      name_en: "2025 Taipei Marathon"
+      distance_km: 42.195
+      time_min_minutes: 120
+      time_max_minutes: 330
+      bin_size_minutes: 5
+
+  - id: "2024_taipei"
+    name: "2024台北馬拉松"
+    file: "data/2024_taipei_marathon.jsonl"
+    race_config:
+      name: "2024台北全馬"
+      name_en: "2024 Taipei Marathon"
+      distance_km: 42.195
+      time_min_minutes: 120
+      time_max_minutes: 330
+      bin_size_minutes: 5

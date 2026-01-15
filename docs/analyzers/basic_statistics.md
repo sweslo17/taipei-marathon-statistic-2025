@@ -138,36 +138,62 @@ class StatisticsResult(BaseModel):
 
 ## 使用範例
 
+### CLI 方式
+
+```bash
+# 執行基礎統計分析
+python -m marathon_statistics run-analysis configs/analysis_groups/2025_taipei_marathon.yaml -a basic_statistics
+
+# 執行整個分析組
+python -m marathon_statistics run-group configs/analysis_groups/2025_taipei_marathon.yaml
+```
+
+### Python API
+
 ```python
-from marathon_statistics.analyzer import MarathonAnalyzer
-from marathon_statistics.models import RaceConfig
+from marathon_statistics import AnalysisGroupRunner
 
-# 建立分析器
-config = RaceConfig.full_marathon()
-analyzer = MarathonAnalyzer(config)
+# 建立執行器
+runner = AnalysisGroupRunner()
 
-# 執行分析
-context = analyzer.run()
+# 執行單一分析
+context = runner.run_single_analysis(
+    config_path="configs/analysis_groups/2025_taipei_marathon.yaml",
+    analysis_id="basic_statistics"
+)
 
 # 取得統計結果
 overall = context.get_statistic('overall')
 gender = context.get_statistic('gender')
-pacing = context.get_statistic('pacing_strategy')
 ```
 
 ## 自訂分析
 
-可透過修改 Pipeline 來自訂分析流程：
+透過 YAML 配置檔自訂分析流程：
 
-```python
-analyzer = MarathonAnalyzer(config)
+```yaml
+# configs/analysis_groups/my_custom.yaml
+analysis_group:
+  id: "my_custom"
+  name: "自訂基礎分析"
 
-# 移除不需要的處理器
-analyzer.pipeline.remove("PacingStrategy")
+  analyses:
+    - id: "custom_basic"
+      name: "自訂基礎統計"
+      type: "single_race"
+      processors:
+        # 只選擇需要的處理器
+        - OverallDistributionProcessor
+        - GenderComparisonProcessor
+        # 不含 PacingStrategy
+      data_sources:
+        - source_id: "my_data"
+      output_subdir: "custom"
 
-# 新增自訂處理器
-analyzer.pipeline.register(MyCustomProcessor())
-
-# 執行分析
-analyzer.run()
+data_sources:
+  - id: "my_data"
+    file: "data/my_marathon.jsonl"
+    race_config:
+      name: "我的馬拉松"
+      distance_km: 42.195
 ```

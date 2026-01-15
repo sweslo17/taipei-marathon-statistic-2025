@@ -54,7 +54,8 @@ class AnalysisPipeline:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    MarathonAnalyzer.run()                   │
+│               AnalysisGroupRunner.run_group()               │
+│                     (YAML 配置驅動)                          │
 └──────────────────────────────┬──────────────────────────────┘
                                │
                                ▼
@@ -118,7 +119,8 @@ class AnalysisPipeline:
 1. 繼承 `BaseProcessor` 或 `BaseChartProcessor`
 2. 實作 `process()` 或 `generate_chart()` 方法
 3. 在 `processors/__init__.py` 匯出
-4. 在 `analyzer.py` 的 pipeline 中註冊
+4. 在 `config/registry.py` 中註冊
+5. 在 YAML 配置檔中使用
 
 ```python
 class MyNewProcessor(BaseChartProcessor):
@@ -131,6 +133,15 @@ class MyNewProcessor(BaseChartProcessor):
         fig, ax = plt.subplots()
         # ...
         return self.save_chart(fig, context)
+```
+
+在 YAML 配置檔中使用：
+
+```yaml
+analyses:
+  - id: "my_analysis"
+    processors:
+      - MyNewProcessor
 ```
 
 ## 設計原則

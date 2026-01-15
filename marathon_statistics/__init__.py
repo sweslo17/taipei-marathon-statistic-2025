@@ -5,11 +5,11 @@
 from .core.pipeline import AnalysisPipeline
 from .core.context import AnalysisContext
 from .models.race_config import RaceConfig
-from .analyzer import MarathonAnalyzer
+from .orchestrator import AnalysisGroupRunner
 
 __all__ = [
     'AnalysisPipeline',
     'AnalysisContext',
     'RaceConfig',
-    'MarathonAnalyzer',
+    'AnalysisGroupRunner',
 ]
