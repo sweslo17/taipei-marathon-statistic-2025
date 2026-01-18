@@ -3,12 +3,13 @@
 """
 
 
-def seconds_to_time_str(seconds: float) -> str:
+def seconds_to_time_str(seconds: float, short: bool = False) -> str:
     """
-    將秒數轉換為 HH:MM:SS 格式
+    將秒數轉換為時間格式字串
 
     Args:
         seconds: 秒數
+        short: 是否使用短格式 (H:MM)，預設為 False (HH:MM:SS)
 
     Returns:
         格式化的時間字串
@@ -16,6 +17,8 @@ def seconds_to_time_str(seconds: float) -> str:
     hours = int(seconds // 3600)
     minutes = int((seconds % 3600) // 60)
     secs = int(seconds % 60)
+    if short:
+        return f"{hours}:{minutes:02d}"
     return f"{hours:02d}:{minutes:02d}:{secs:02d}"
 
 

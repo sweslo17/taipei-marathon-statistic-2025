@@ -10,6 +10,9 @@ from .charts import (
     GenderAgeDistributionProcessor,
     CoursePainProcessor,
     PacingStrategyProcessor,
+    TeamQuadrantProcessor,
+    TopTeamsBoxplotProcessor,
+    GenderAgeHeatmapProcessor,
 )
 from .charts.risk import (
     RiskStaircaseProcessor,
@@ -45,6 +48,9 @@ __all__ = [
     'GenderAgeDistributionProcessor',
     'CoursePainProcessor',
     'PacingStrategyProcessor',
+    'TeamQuadrantProcessor',
+    'TopTeamsBoxplotProcessor',
+    'GenderAgeHeatmapProcessor',
     # Charts - Risk
     'RiskStaircaseProcessor',
     'MonteCarloProcessor',

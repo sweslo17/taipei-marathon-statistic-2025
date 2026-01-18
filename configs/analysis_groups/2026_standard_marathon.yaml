@@ -1,0 +1,61 @@
+# 2026 渣打馬拉松分析組配置
+
+analysis_group:
+  id: "2026_standard_marathon"
+  name: "2026渣打馬拉松分析"
+  description: "第一波分析：基礎統計、跑團分析、性別年齡熱力圖"
+  output_dir: "outputs/2026_standard_marathon"
+
+  analyses:
+    # 基礎統計分析
+    - id: "basic_distribution"
+      name: "完賽時間分佈"
+      type: "single_race"
+      processors:
+        - OverallDistributionProcessor
+      data_sources:
+        - source_id: "2026_standard"
+      output_subdir: "basic"
+
+    # 跑團分析
+    - id: "team_analysis"
+      name: "跑團分析"
+      type: "single_race"
+      processors:
+        - TeamQuadrantProcessor
+        - TopTeamsBoxplotProcessor
+      data_sources:
+        - source_id: "2026_standard"
+      output_subdir: "team"
+
+    # 性別年齡競爭力分析
+    - id: "gender_age_heatmap"
+      name: "性別年齡競爭力分析"
+      type: "single_race"
+      processors:
+        - GenderAgeHeatmapProcessor
+      data_sources:
+        - source_id: "2026_standard"
+      output_subdir: "demographics"
+
+    # Pacing Effect 分析
+    - id: "pacing_effect"
+      name: "配速員效應分析"
+      type: "single_race"
+      processors:
+        - PacingEffectProcessor
+      data_sources:
+        - source_id: "2026_standard"
+      output_subdir: "pacing"
+
+data_sources:
+  - id: "2026_standard"
+    name: "2026渣打馬拉松"
+    file: "data/2026_standard_marathon.jsonl"
+    race_config:
+      name: "2026渣打全馬"
+      name_en: "2026 Standard Chartered Marathon"
+      distance_km: 42.195
+      time_min_minutes: 120
+      time_max_minutes: 360
+      bin_size_minutes: 5

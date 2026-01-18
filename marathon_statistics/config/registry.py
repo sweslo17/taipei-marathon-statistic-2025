@@ -109,6 +109,9 @@ class ProcessorRegistry:
             GenderAgeDistributionProcessor,
             CoursePainProcessor,
             PacingStrategyProcessor,
+            TeamQuadrantProcessor,
+            TopTeamsBoxplotProcessor,
+            GenderAgeHeatmapProcessor,
             # Charts - Risk
             RiskStaircaseProcessor,
             MonteCarloProcessor,
@@ -139,6 +142,9 @@ class ProcessorRegistry:
             "GenderAgeDistributionProcessor": GenderAgeDistributionProcessor,
             "CoursePainProcessor": CoursePainProcessor,
             "PacingStrategyProcessor": PacingStrategyProcessor,
+            "TeamQuadrantProcessor": TeamQuadrantProcessor,
+            "TopTeamsBoxplotProcessor": TopTeamsBoxplotProcessor,
+            "GenderAgeHeatmapProcessor": GenderAgeHeatmapProcessor,
             # Charts - Risk
             "RiskStaircaseProcessor": RiskStaircaseProcessor,
             "MonteCarloProcessor": MonteCarloProcessor,

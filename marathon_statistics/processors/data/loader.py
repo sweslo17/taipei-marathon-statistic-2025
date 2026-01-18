@@ -28,6 +28,25 @@ class DataLoaderProcessor(BaseProcessor):
         """
         self.include_dnf = include_dnf
 
+    @staticmethod
+    def _parse_time_str(time_str: str) -> float | None:
+        """
+        將 HH:MM:SS 格式轉換為秒數
+
+        Args:
+            time_str: 時間字串，如 "02:40:40"
+
+        Returns:
+            秒數，或 None（如果無法解析）
+        """
+        if not time_str:
+            return None
+        try:
+            parts = time_str.split(":")
+            return int(parts[0]) * 3600 + int(parts[1]) * 60 + int(parts[2])
+        except (ValueError, IndexError):
+            return None
+
     def process(self, context: AnalysisContext) -> AnalysisContext:
         # 設定中文字型
         context.use_chinese = setup_chinese_font()
@@ -56,6 +75,14 @@ class DataLoaderProcessor(BaseProcessor):
         with open(filepath, 'r', encoding='utf-8') as f:
             for line in f:
                 data = json.loads(line.strip())
+                # 處理完賽時間：優先使用 chip_time_seconds，否則解析 net_time_str
+                chip_time = data.get('chip_time_seconds')
+                if chip_time is None:
+                    chip_time = self._parse_time_str(data.get('net_time_str'))
+                # 處理跑團欄位：將 "None" 字串轉為 None
+                team = data.get('team')
+                if team == 'None' or team == '':
+                    team = None
                 records.append({
                     'url': data.get('url'),  # 用於去重
                     'bib': data.get('bib'),  # 號碼布，用於去重
@@ -63,8 +90,9 @@ class DataLoaderProcessor(BaseProcessor):
                     'gender': data.get('gender'),
                     'category': data.get('category'),
                     'country': data.get('country', 'TW'),
-                    'chip_time_seconds': data.get('chip_time_seconds'),
-                    # 新增欄位
+                    'chip_time_seconds': chip_time,
+                    'team': team,  # 跑團名稱
+                    # 狀態欄位
                     'is_dnf': data.get('is_dnf', False),
                     'finish_status': data.get('finish_status', 'UNKNOWN'),
                     'has_timing_anomaly': data.get('has_timing_anomaly', False),
@@ -164,6 +192,15 @@ class DataLoaderProcessor(BaseProcessor):
         match = re.search(r'(\d{2}歲\+)', category)
         if match:
             return match.group(1)
+
+        # 匹配年齡組模式如 "男19歲-", "女19歲-"（19歲以下）
+        match = re.search(r'(\d{2}歲-)', category)
+        if match:
+            return match.group(1)
+
+        # 視障選手
+        if '視障選手' in category:
+            return '視障選手'
 
         # 國際選手
         if '國際選手' in category:

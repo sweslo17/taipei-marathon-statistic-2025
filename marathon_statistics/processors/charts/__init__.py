@@ -8,6 +8,9 @@ from .foreign_runner import TaiwanVsForeignProcessor, CountryRankingProcessor
 from .participant_structure import GenderAgeDistributionProcessor
 from .course_pain import CoursePainProcessor
 from .pacing_strategy import PacingStrategyProcessor
+from .team_quadrant import TeamQuadrantProcessor
+from .top_teams_boxplot import TopTeamsBoxplotProcessor
+from .gender_age_heatmap import GenderAgeHeatmapProcessor
 
 __all__ = [
     'BaseChartProcessor',
@@ -21,4 +24,7 @@ __all__ = [
     'GenderAgeDistributionProcessor',
     'CoursePainProcessor',
     'PacingStrategyProcessor',
+    'TeamQuadrantProcessor',
+    'TopTeamsBoxplotProcessor',
+    'GenderAgeHeatmapProcessor',
 ]
