@@ -61,3 +61,34 @@ CHART_COLORS = {
     'q1': 'purple',
     'q3': 'orange',
 }
+
+# 跨賽事比較顏色（2025台北馬 vs 2026渣打馬）
+RACE_COLORS = {
+    'taipei': '#2E86AB',      # 冷色系藍色 - 台北馬
+    'standard': '#F18F01',    # 暖色系橘色 - 渣打馬
+    'taipei_light': '#7EC8E3',
+    'standard_light': '#FFB84D',
+}
+
+# 配速策略顏色（程度色）
+PACING_COLORS = {
+    'negative_split': '#4ECDC4',  # 青綠色 - 最佳
+    'stable': '#95D5B2',          # 淺綠色 - 穩健
+    'tired': '#FFB347',           # 橘色 - 疲勞
+    'bonk': '#FF6B6B',            # 紅色 - 撞牆
+}
+
+# 門檻達標顏色（速度程度）
+THRESHOLD_COLORS = {
+    'sub3': '#1A535C',        # 深青 - Sub 3
+    'sub330': '#4ECDC4',      # 青綠 - Sub 3:30
+    'sub4': '#95D5B2',        # 淺綠 - Sub 4
+    'sub5': '#FFE66D',        # 黃色 - Sub 5
+    'over5': '#FF6B6B',       # 淺紅 - Over 5
+}
+
+# 心理博弈顏色
+PSYCHOLOGY_COLORS = {
+    'precision': '#E63946',   # 紅色 - 精確壓線
+    'safety': '#457B9D',      # 藍色 - 安全緩衝
+}

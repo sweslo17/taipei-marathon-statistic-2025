@@ -29,6 +29,13 @@ from .comparison import (
     BaseComparisonProcessor,
     CrossRaceComparisonProcessor,
     RepeatRunnerTrackerProcessor,
+    # 跨賽事比較圖表
+    SplitViolinProcessor,
+    DifferenceBarProcessor,
+    PacingStrategyStackedProcessor,
+    ThresholdAchievementProcessor,
+    TargetTimeDensityProcessor,
+    PsychologyStackedProcessor,
 )
 
 __all__ = [
@@ -63,4 +70,11 @@ __all__ = [
     'BaseComparisonProcessor',
     'CrossRaceComparisonProcessor',
     'RepeatRunnerTrackerProcessor',
+    # 跨賽事比較圖表
+    'SplitViolinProcessor',
+    'DifferenceBarProcessor',
+    'PacingStrategyStackedProcessor',
+    'ThresholdAchievementProcessor',
+    'TargetTimeDensityProcessor',
+    'PsychologyStackedProcessor',
 ]

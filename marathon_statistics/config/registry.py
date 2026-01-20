@@ -123,6 +123,13 @@ class ProcessorRegistry:
             # Comparison
             CrossRaceComparisonProcessor,
             RepeatRunnerTrackerProcessor,
+            # 跨賽事比較圖表
+            SplitViolinProcessor,
+            DifferenceBarProcessor,
+            PacingStrategyStackedProcessor,
+            ThresholdAchievementProcessor,
+            TargetTimeDensityProcessor,
+            PsychologyStackedProcessor,
         )
 
         processors = {
@@ -156,6 +163,13 @@ class ProcessorRegistry:
             # Comparison
             "CrossRaceComparisonProcessor": CrossRaceComparisonProcessor,
             "RepeatRunnerTrackerProcessor": RepeatRunnerTrackerProcessor,
+            # 跨賽事比較圖表
+            "SplitViolinProcessor": SplitViolinProcessor,
+            "DifferenceBarProcessor": DifferenceBarProcessor,
+            "PacingStrategyStackedProcessor": PacingStrategyStackedProcessor,
+            "ThresholdAchievementProcessor": ThresholdAchievementProcessor,
+            "TargetTimeDensityProcessor": TargetTimeDensityProcessor,
+            "PsychologyStackedProcessor": PsychologyStackedProcessor,
         }
 
         for name, processor_class in processors.items():
