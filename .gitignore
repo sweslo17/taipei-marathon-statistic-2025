@@ -59,3 +59,6 @@ prompt.txt
 
 # Logs
 *.log
+
+# Playwright CLI 暫存
+.playwright-cli/
