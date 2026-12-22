@@ -36,6 +36,19 @@ from .comparison import (
     ThresholdAchievementProcessor,
     TargetTimeDensityProcessor,
     PsychologyStackedProcessor,
+    # 重複參賽者分析
+    BaseRepeatRunnerProcessor,
+    RepeatRunnerMatcherProcessor,
+    RepeatRunnerGenderPieProcessor,
+    RepeatRunnerAgePieProcessor,
+    RepeatRunnerSlopeProcessor,
+    RepeatRunnerConsistencyProcessor,
+    RepeatRunnerStrategyQuadrantProcessor,
+    RepeatRunnerBlandAltmanProcessor,
+    RepeatRunnerEnduranceKDEProcessor,
+    RepeatRunnerSegmentBoxplotProcessor,
+    RepeatRunnerWaterfallProcessor,
+    RepeatRunnerSummaryStatsProcessor,
 )
 
 __all__ = [
@@ -77,4 +90,17 @@ __all__ = [
     'ThresholdAchievementProcessor',
     'TargetTimeDensityProcessor',
     'PsychologyStackedProcessor',
+    # 重複參賽者分析
+    'BaseRepeatRunnerProcessor',
+    'RepeatRunnerMatcherProcessor',
+    'RepeatRunnerGenderPieProcessor',
+    'RepeatRunnerAgePieProcessor',
+    'RepeatRunnerSlopeProcessor',
+    'RepeatRunnerConsistencyProcessor',
+    'RepeatRunnerStrategyQuadrantProcessor',
+    'RepeatRunnerBlandAltmanProcessor',
+    'RepeatRunnerEnduranceKDEProcessor',
+    'RepeatRunnerSegmentBoxplotProcessor',
+    'RepeatRunnerWaterfallProcessor',
+    'RepeatRunnerSummaryStatsProcessor',
 ]

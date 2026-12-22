@@ -14,6 +14,22 @@ from .threshold_achievement import ThresholdAchievementProcessor
 from .target_time_density import TargetTimeDensityProcessor
 from .psychology_stacked import PsychologyStackedProcessor
 
+# 重複參賽者分析
+from .repeat_runner import (
+    BaseRepeatRunnerProcessor,
+    RepeatRunnerMatcherProcessor,
+    RepeatRunnerGenderPieProcessor,
+    RepeatRunnerAgePieProcessor,
+    RepeatRunnerSlopeProcessor,
+    RepeatRunnerConsistencyProcessor,
+    RepeatRunnerStrategyQuadrantProcessor,
+    RepeatRunnerBlandAltmanProcessor,
+    RepeatRunnerEnduranceKDEProcessor,
+    RepeatRunnerSegmentBoxplotProcessor,
+    RepeatRunnerWaterfallProcessor,
+    RepeatRunnerSummaryStatsProcessor,
+)
+
 __all__ = [
     "BaseComparisonProcessor",
     "CrossRaceComparisonProcessor",
@@ -25,4 +41,17 @@ __all__ = [
     "ThresholdAchievementProcessor",
     "TargetTimeDensityProcessor",
     "PsychologyStackedProcessor",
+    # 重複參賽者分析
+    "BaseRepeatRunnerProcessor",
+    "RepeatRunnerMatcherProcessor",
+    "RepeatRunnerGenderPieProcessor",
+    "RepeatRunnerAgePieProcessor",
+    "RepeatRunnerSlopeProcessor",
+    "RepeatRunnerConsistencyProcessor",
+    "RepeatRunnerStrategyQuadrantProcessor",
+    "RepeatRunnerBlandAltmanProcessor",
+    "RepeatRunnerEnduranceKDEProcessor",
+    "RepeatRunnerSegmentBoxplotProcessor",
+    "RepeatRunnerWaterfallProcessor",
+    "RepeatRunnerSummaryStatsProcessor",
 ]

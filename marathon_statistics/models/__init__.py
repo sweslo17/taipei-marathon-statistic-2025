@@ -16,6 +16,10 @@ from .risk_analysis import (
     MonteCarloResult,
     RiskAnalysisResults,
 )
+from .repeat_runner import (
+    MatchedRunner,
+    MatcherStatistics,
+)
 
 __all__ = [
     # 基礎模型
@@ -35,4 +39,7 @@ __all__ = [
     'RiskStaircaseResult',
     'MonteCarloResult',
     'RiskAnalysisResults',
+    # 重複參賽者分析模型
+    'MatchedRunner',
+    'MatcherStatistics',
 ]

@@ -130,6 +130,18 @@ class ProcessorRegistry:
             ThresholdAchievementProcessor,
             TargetTimeDensityProcessor,
             PsychologyStackedProcessor,
+            # 重複參賽者分析
+            RepeatRunnerMatcherProcessor,
+            RepeatRunnerGenderPieProcessor,
+            RepeatRunnerAgePieProcessor,
+            RepeatRunnerSlopeProcessor,
+            RepeatRunnerConsistencyProcessor,
+            RepeatRunnerStrategyQuadrantProcessor,
+            RepeatRunnerBlandAltmanProcessor,
+            RepeatRunnerEnduranceKDEProcessor,
+            RepeatRunnerSegmentBoxplotProcessor,
+            RepeatRunnerWaterfallProcessor,
+            RepeatRunnerSummaryStatsProcessor,
         )
 
         processors = {
@@ -170,6 +182,18 @@ class ProcessorRegistry:
             "ThresholdAchievementProcessor": ThresholdAchievementProcessor,
             "TargetTimeDensityProcessor": TargetTimeDensityProcessor,
             "PsychologyStackedProcessor": PsychologyStackedProcessor,
+            # 重複參賽者分析
+            "RepeatRunnerMatcherProcessor": RepeatRunnerMatcherProcessor,
+            "RepeatRunnerGenderPieProcessor": RepeatRunnerGenderPieProcessor,
+            "RepeatRunnerAgePieProcessor": RepeatRunnerAgePieProcessor,
+            "RepeatRunnerSlopeProcessor": RepeatRunnerSlopeProcessor,
+            "RepeatRunnerConsistencyProcessor": RepeatRunnerConsistencyProcessor,
+            "RepeatRunnerStrategyQuadrantProcessor": RepeatRunnerStrategyQuadrantProcessor,
+            "RepeatRunnerBlandAltmanProcessor": RepeatRunnerBlandAltmanProcessor,
+            "RepeatRunnerEnduranceKDEProcessor": RepeatRunnerEnduranceKDEProcessor,
+            "RepeatRunnerSegmentBoxplotProcessor": RepeatRunnerSegmentBoxplotProcessor,
+            "RepeatRunnerWaterfallProcessor": RepeatRunnerWaterfallProcessor,
+            "RepeatRunnerSummaryStatsProcessor": RepeatRunnerSummaryStatsProcessor,
         }
 
         for name, processor_class in processors.items():

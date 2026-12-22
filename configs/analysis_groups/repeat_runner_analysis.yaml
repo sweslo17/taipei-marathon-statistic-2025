@@ -1,0 +1,59 @@
+# 重複參賽者分析組配置
+# Repeat Runner Analysis Configuration
+# 分析同時參加 2025 台北馬拉松與 2026 渣打馬拉松的跑者
+
+analysis_group:
+  id: "repeat_runner_analysis"
+  name: "重複參賽者分析"
+  description: "識別兩場比賽的重複參賽者，並從多個維度分析他們的表現變化"
+  output_dir: "outputs/repeat_runner_analysis"
+
+  analyses:
+    - id: "repeat_runner_full"
+      name: "重複參賽者完整分析"
+      type: "cross_race"
+      processors:
+        # 1. 配對器（必須先執行）
+        - RepeatRunnerMatcherProcessor
+        # 2. 基礎統計圖表
+        - RepeatRunnerGenderPieProcessor
+        - RepeatRunnerAgePieProcessor
+        - RepeatRunnerSummaryStatsProcessor
+        # 3. 時間變化圖表
+        - RepeatRunnerSlopeProcessor
+        - RepeatRunnerConsistencyProcessor
+        - RepeatRunnerBlandAltmanProcessor
+        - RepeatRunnerWaterfallProcessor
+        # 4. 策略分析圖表
+        - RepeatRunnerStrategyQuadrantProcessor
+        - RepeatRunnerEnduranceKDEProcessor
+        - RepeatRunnerSegmentBoxplotProcessor
+      data_sources:
+        - source_id: "2025_taipei"
+          role: "primary"
+        - source_id: "2026_standard"
+          role: "comparison"
+      output_subdir: "repeat_runner"
+
+data_sources:
+  - id: "2025_taipei"
+    name: "2025台北馬拉松"
+    file: "data/2025_taipei_marathon.jsonl"
+    race_config:
+      name: "2025台北全馬"
+      name_en: "2025 Taipei Marathon"
+      distance_km: 42.195
+      time_min_minutes: 120
+      time_max_minutes: 360
+      bin_size_minutes: 5
+
+  - id: "2026_standard"
+    name: "2026渣打馬拉松"
+    file: "data/2026_standard_marathon.jsonl"
+    race_config:
+      name: "2026渣打全馬"
+      name_en: "2026 Standard Chartered Marathon"
+      distance_km: 42.195
+      time_min_minutes: 120
+      time_max_minutes: 360
+      bin_size_minutes: 5
