@@ -57,7 +57,7 @@ class OverallDistributionProcessor(BaseChartProcessor):
             ax.set_xlabel('完賽時間', fontsize=FontSizes.AXIS_LABEL)
             ax.set_ylabel('人數', fontsize=FontSizes.AXIS_LABEL)
             ax.set_title(
-                f'台北馬拉松 2025 - 全體跑者完賽時間分布（{config.name}）\n'
+                f'{config.name} - 全體跑者完賽時間分布\n'
                 f'(總人數: {stats.count:,}, 標準差: {stats.std_time_str}, CV: {stats.cv:.1f}%)',
                 fontsize=FontSizes.TITLE, fontweight='bold'
             )
@@ -65,7 +65,7 @@ class OverallDistributionProcessor(BaseChartProcessor):
             ax.set_xlabel('Finish Time', fontsize=FontSizes.AXIS_LABEL)
             ax.set_ylabel('Count', fontsize=FontSizes.AXIS_LABEL)
             ax.set_title(
-                f'Taipei Marathon 2025 - Overall Finish Time Distribution ({config.name_en})\n'
+                f'{config.name_en} - Overall Finish Time Distribution\n'
                 f'(Total Runners: {stats.count:,}, Std: {stats.std_time_str}, CV: {stats.cv:.1f}%)',
                 fontsize=FontSizes.TITLE, fontweight='bold'
             )

@@ -1,0 +1,74 @@
+# 跨賽事比較分析組配置
+# 2025台北馬 vs 2026台北馬
+
+analysis_group:
+  id: "taipei_2025_vs_2026"
+  name: "2025台北馬 vs 2026台北馬 跨賽事比較"
+  description: "六維度跨賽事比較分析：宏觀戰場、硬核實力、心理博弈"
+  output_dir: "outputs/taipei_2025_vs_2026"
+
+  analyses:
+    # 第一維度：宏觀戰場 (Overall & Shape)
+    - id: "overall_shape"
+      name: "宏觀戰場分析"
+      type: "cross_race"
+      processors:
+        - SplitViolinProcessor
+        - DifferenceBarProcessor
+      data_sources:
+        - source_id: "2025_taipei"
+          role: "primary"
+        - source_id: "2026_taipei"
+          role: "comparison"
+      output_subdir: "overall_shape"
+
+    # 第二維度：硬核實力 (Difficulty & Strategy)
+    - id: "difficulty_strategy"
+      name: "硬核實力分析"
+      type: "cross_race"
+      processors:
+        - PacingStrategyStackedProcessor
+        - ThresholdAchievementProcessor
+      data_sources:
+        - source_id: "2025_taipei"
+          role: "primary"
+        - source_id: "2026_taipei"
+          role: "comparison"
+      output_subdir: "difficulty_strategy"
+
+    # 第三維度：心理博弈 (Psychology & Risk)
+    - id: "psychology_risk"
+      name: "心理博弈分析"
+      type: "cross_race"
+      processors:
+        - TargetTimeDensityProcessor
+        - PsychologyStackedProcessor
+      data_sources:
+        - source_id: "2025_taipei"
+          role: "primary"
+        - source_id: "2026_taipei"
+          role: "comparison"
+      output_subdir: "psychology_risk"
+
+data_sources:
+  - id: "2025_taipei"
+    name: "2025台北馬拉松"
+    file: "data/2025_taipei_marathon.jsonl"
+    race_config:
+      name: "2025台北全馬"
+      name_en: "2025 Taipei Marathon"
+      distance_km: 42.195
+      time_min_minutes: 120
+      time_max_minutes: 360
+      bin_size_minutes: 5
+
+  - id: "2026_taipei"
+    name: "2026台北馬拉松"
+    file: "data/2026_taipei_marathon.jsonl"
+    race_config:
+      name: "2026台北全馬"
+      name_en: "2026 Taipei Marathon"
+      distance_km: 42.195
+      time_min_minutes: 120
+      time_max_minutes: 360
+      bin_size_minutes: 5

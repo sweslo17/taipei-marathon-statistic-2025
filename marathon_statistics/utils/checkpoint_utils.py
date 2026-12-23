@@ -96,3 +96,23 @@ def get_segment_midpoint(segment: SegmentDefinition) -> float:
 def get_all_segment_midpoints() -> list[float]:
     """取得所有分段的中點距離列表"""
     return [get_segment_midpoint(seg) for seg in SEGMENTS]
+
+
+def normalize_chip_times(raw_record: dict | None) -> dict | None:
+    """
+    將各檢查點的 chip_time 統一為數字（就地修改並回傳）
+
+    BraveLog 自 2026 台北馬起，部分 chip_time 以文字回傳（例如 "1500.5"）。
+    無法轉換的文字視為沒有感應資料（None）。
+    """
+    if not isinstance(raw_record, dict):
+        return raw_record
+
+    for checkpoint in (raw_record.get('cp') or {}).values():
+        chip_time = checkpoint.get('chip_time')
+        if isinstance(chip_time, str):
+            try:
+                checkpoint['chip_time'] = float(chip_time)
+            except ValueError:
+                checkpoint['chip_time'] = None
+    return raw_record

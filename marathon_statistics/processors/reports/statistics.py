@@ -20,9 +20,9 @@ class StatisticsReportProcessor(BaseProcessor):
         report_lines.append("=" * 80)
 
         if use_chinese:
-            report_lines.append(f"台北馬拉松 2025 成績統計報告（{config.name}）")
+            report_lines.append(f"{config.name} 成績統計報告")
         else:
-            report_lines.append(f"Taipei Marathon 2025 Statistics Report ({config.name_en})")
+            report_lines.append(f"{config.name_en} Statistics Report")
 
         report_lines.append("=" * 80)
 

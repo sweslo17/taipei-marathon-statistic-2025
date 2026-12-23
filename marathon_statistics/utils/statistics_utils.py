@@ -27,7 +27,8 @@ def calculate_statistics(
     chip_times = df['chip_time_seconds']
     mean_time = chip_times.mean()
     median_time = chip_times.median()
-    std_time = chip_times.std()
+    # 只有 1 人時樣本標準差是 NaN，視為沒有離散
+    std_time = chip_times.std() if len(chip_times) > 1 else 0.0
     q1_time = chip_times.quantile(0.25)
     q3_time = chip_times.quantile(0.75)
     cv = (std_time / mean_time) * 100 if mean_time > 0 else 0

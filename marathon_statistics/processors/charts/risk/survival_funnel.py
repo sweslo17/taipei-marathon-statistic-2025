@@ -121,7 +121,7 @@ class SurvivalFunnelProcessor(BaseRiskChartProcessor):
             )
 
         ax1.set_ylabel('倖存跑者人數', fontsize=14)
-        ax1.set_title('2025 台北馬賽道倖存者分析\n(Course Survival Analysis)',
+        ax1.set_title(f'{context.race_config.name} 賽道倖存者分析\n(Course Survival Analysis)',
                       fontsize=18, fontweight='bold', pad=20)
         ax1.set_xlim(-1, 44)
         ax1.set_ylim(0, total_runners * 1.15)

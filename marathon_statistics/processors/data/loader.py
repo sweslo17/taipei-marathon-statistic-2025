@@ -11,6 +11,7 @@ import pandas as pd
 from ...core.base_processor import BaseProcessor
 from ...core.context import AnalysisContext
 from ...utils.chart_utils import setup_chinese_font
+from ...utils.checkpoint_utils import normalize_chip_times
 
 
 class DataLoaderProcessor(BaseProcessor):
@@ -99,7 +100,7 @@ class DataLoaderProcessor(BaseProcessor):
                     'last_valid_checkpoint': data.get('last_valid_checkpoint'),
                     'last_valid_distance': data.get('last_valid_distance'),
                     # 分段資料（用於痛苦指數分析）
-                    'raw_record': data.get('raw_record'),
+                    'raw_record': normalize_chip_times(data.get('raw_record')),
                 })
 
         df = pd.DataFrame(records)

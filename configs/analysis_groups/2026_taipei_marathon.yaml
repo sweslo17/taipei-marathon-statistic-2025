@@ -1,0 +1,93 @@
+# 2026 台北馬拉松分析組配置
+
+analysis_group:
+  id: "2026_taipei_marathon"
+  name: "2026台北馬拉松完整分析"
+  description: "包含基礎統計、配速分析及風險分析"
+  output_dir: "outputs/2026_taipei_marathon"
+
+  analyses:
+    # 基礎統計分析
+    - id: "basic_statistics"
+      name: "基礎統計分析"
+      type: "single_race"
+      processors:
+        - OverallDistributionProcessor
+        - GenderComparisonProcessor
+        - AgeGroupProcessor
+        - NationalityDistributionProcessor
+        - TaiwanVsForeignProcessor
+        - CountryRankingProcessor
+        - GenderAgeDistributionProcessor
+        - StatisticsReportProcessor
+      data_sources:
+        - source_id: "2026_taipei_full"
+      output_subdir: "basic"
+
+    # 配速策略分析
+    - id: "pacing_analysis"
+      name: "配速策略分析"
+      type: "single_race"
+      processors:
+        - CheckpointParserProcessor
+        - StabilityCalculatorProcessor
+        - PacingEffectProcessor
+        - CoursePainProcessor
+        - PacingStrategyProcessor
+      data_sources:
+        - source_id: "2026_taipei_full"
+      output_subdir: "pacing"
+
+    # 風險分析
+    - id: "risk_analysis"
+      name: "風險與波動性分析"
+      type: "single_race"
+      processors:
+        - CheckpointParserProcessor
+        - StabilityCalculatorProcessor
+        - RiskStaircaseProcessor
+        - MonteCarloProcessor
+        - SurvivalFunnelProcessor
+        - ZombiePassingProcessor
+      data_sources:
+        - source_id: "2026_taipei_full"
+      output_subdir: "risk"
+
+    # 半馬基礎統計（資料沒有年齡分組，配速與風險分析的檢查點定義只支援全馬）
+    - id: "half_basic_statistics"
+      name: "半馬基礎統計分析"
+      type: "single_race"
+      processors:
+        - OverallDistributionProcessor
+        - GenderComparisonProcessor
+        - NationalityDistributionProcessor
+        - TaiwanVsForeignProcessor
+        - CountryRankingProcessor
+        - StatisticsReportProcessor
+      data_sources:
+        - source_id: "2026_taipei_half"
+      output_subdir: "half_basic"
+
+data_sources:
+  - id: "2026_taipei_full"
+    name: "2026台北馬拉松（全馬）"
+    file: "data/2026_taipei_marathon.jsonl"
+    gpx_file: "data/2026_taipei_marathon.gpx"  # GPX 路線檔案（可選）
+    race_config:
+      name: "2026台北全馬"
+      name_en: "2026 Taipei Marathon"
+      distance_km: 42.195
+      time_min_minutes: 120
+      time_max_minutes: 330
+      bin_size_minutes: 5
+
+  - id: "2026_taipei_half"
+    name: "2026台北馬拉松（半馬）"
+    file: "data/2026_taipei_half_marathon.jsonl"
+    race_config:
+      name: "2026台北半馬"
+      name_en: "2026 Taipei Half Marathon"
+      distance_km: 21.0975
+      time_min_minutes: 60
+      time_max_minutes: 180
+      bin_size_minutes: 5

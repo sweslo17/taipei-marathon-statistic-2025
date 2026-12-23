@@ -86,11 +86,11 @@ class TaiwanVsForeignProcessor(BaseChartProcessor):
 
         if use_chinese:
             axes[-1].set_xlabel('完賽時間', fontsize=FontSizes.AXIS_LABEL)
-            fig.suptitle(f'台北馬拉松 2025 - 台灣 vs 外國跑者成績比較（{config.name}）',
+            fig.suptitle(f'{config.name} - 台灣 vs 外國跑者成績比較',
                         fontsize=FontSizes.TITLE, fontweight='bold', y=1.02)
         else:
             axes[-1].set_xlabel('Finish Time', fontsize=FontSizes.AXIS_LABEL)
-            fig.suptitle(f'Taipei Marathon 2025 - Taiwan vs Foreign Runner Comparison ({config.name_en})',
+            fig.suptitle(f'{config.name_en} - Taiwan vs Foreign Runner Comparison',
                         fontsize=FontSizes.TITLE, fontweight='bold', y=1.02)
 
         legend_elements = self.create_legend(use_chinese)
@@ -192,13 +192,13 @@ class CountryRankingProcessor(BaseChartProcessor):
         if use_chinese:
             ax.set_xlabel('平均完賽時間', fontsize=FontSizes.AXIS_LABEL)
             ax.set_ylabel('國家 (跑者人數)', fontsize=FontSizes.AXIS_LABEL)
-            ax.set_title(f'台北馬拉松 2025 - 外國跑者各國平均成績排名（{config.name}）\n'
+            ax.set_title(f'{config.name} - 外國跑者各國平均成績排名\n'
                         f'(最少 {self.min_runners} 人參賽的國家)',
                         fontsize=FontSizes.TITLE, fontweight='bold')
         else:
             ax.set_xlabel('Average Finish Time', fontsize=FontSizes.AXIS_LABEL)
             ax.set_ylabel('Country (Runner Count)', fontsize=FontSizes.AXIS_LABEL)
-            ax.set_title(f'Taipei Marathon 2025 - Foreign Runner Performance by Country ({config.name_en})\n'
+            ax.set_title(f'{config.name_en} - Foreign Runner Performance by Country\n'
                         f'(Countries with at least {self.min_runners} runners)',
                         fontsize=FontSizes.TITLE, fontweight='bold')
 

@@ -81,11 +81,11 @@ class GenderComparisonProcessor(BaseChartProcessor):
 
         if use_chinese:
             axes[-1].set_xlabel('完賽時間', fontsize=FontSizes.AXIS_LABEL)
-            fig.suptitle(f'台北馬拉松 2025 - 性別分組完賽時間分布（{config.name}）',
+            fig.suptitle(f'{config.name} - 性別分組完賽時間分布',
                         fontsize=FontSizes.TITLE, fontweight='bold', y=1.02)
         else:
             axes[-1].set_xlabel('Finish Time', fontsize=FontSizes.AXIS_LABEL)
-            fig.suptitle(f'Taipei Marathon 2025 - Gender Distribution ({config.name_en})',
+            fig.suptitle(f'{config.name_en} - Gender Distribution',
                         fontsize=FontSizes.TITLE, fontweight='bold', y=1.02)
 
         legend_elements = self.create_legend(use_chinese)

@@ -118,12 +118,12 @@ class AgeGroupProcessor(BaseChartProcessor):
         if use_chinese:
             axes[-1].set_xlabel('完賽時間', fontsize=FontSizes.AXIS_LABEL)
             gender_label = '男性' if gender == '男' else '女性'
-            fig.suptitle(f'台北馬拉松 2025 - {gender_label}年齡分組完賽時間分布（{config.name}）',
+            fig.suptitle(f'{config.name} - {gender_label}年齡分組完賽時間分布',
                         fontsize=FontSizes.TITLE, fontweight='bold', y=1.01)
         else:
             axes[-1].set_xlabel('Finish Time', fontsize=FontSizes.AXIS_LABEL)
             gender_en = 'Male' if gender == '男' else 'Female'
-            fig.suptitle(f'Taipei Marathon 2025 - {gender_en} Age Group Distribution ({config.name_en})',
+            fig.suptitle(f'{config.name_en} - {gender_en} Age Group Distribution',
                         fontsize=FontSizes.TITLE, fontweight='bold', y=1.01)
 
         legend_elements = self.create_legend(use_chinese)
