@@ -62,3 +62,7 @@ prompt.txt
 
 # Playwright CLI 暫存
 .playwright-cli/
+
+# 爬蟲進度頁（本機產生）
+dashboard/
+.qodo/
