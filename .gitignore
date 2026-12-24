@@ -66,3 +66,9 @@ prompt.txt
 # 爬蟲進度頁（本機產生）
 dashboard/
 .qodo/
+
+# 探索用快取（含跑者資料）
+exploration/cache/
+
+# 探索報告頁（由 exploration/src/*_report.py 產生）
+exploration/site*/

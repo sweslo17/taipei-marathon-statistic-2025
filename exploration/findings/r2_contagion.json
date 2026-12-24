@@ -1,0 +1,34 @@
+[
+ {
+  "year": 2025,
+  "km": 15,
+  "together": 0.26129272187432173,
+  "n_together": 2389,
+  "strangers": 0.015046323072720209,
+  "n_strangers": 41212
+ },
+ {
+  "year": 2025,
+  "km": 30,
+  "together": 0.34227487085936387,
+  "n_together": 250,
+  "strangers": 0.008875489067828347,
+  "n_strangers": 20102
+ },
+ {
+  "year": 2026,
+  "km": 15,
+  "together": 0.18766311641570196,
+  "n_together": 2652,
+  "strangers": 0.026756741451368457,
+  "n_strangers": 41763
+ },
+ {
+  "year": 2026,
+  "km": 30,
+  "together": 0.26578375908566926,
+  "n_together": 432,
+  "strangers": 0.007044529513861787,
+  "n_strangers": 20586
+ }
+]
